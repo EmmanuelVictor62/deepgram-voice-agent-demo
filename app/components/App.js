@@ -14,6 +14,7 @@ import { isMobile } from "react-device-detect";
 import { usePrevious } from "@uidotdev/usehooks";
 import { useStsQueryParams } from "app/hooks/UseStsQueryParams";
 import RateLimited from "./RateLimited";
+import { handleFunctionCall } from "app/utils/service";
 
 const AnimationManager = dynamic(() => import("./AnimationManager"), {
   ssr: false,
@@ -143,10 +144,23 @@ export const App = ({
         sendSocketMessage(socket, combinedStsConfig);
         startMicrophone();
         startListening(true);
-        if (pathname === "/") {
-          // This is the "base" demo at /agent
-          toggleSleep();
+        // if (pathname === "/") {
+        //   // This is the "base" demo at /agent
+        //   toggleSleep();
+        // }
+
+        if (parsedData.type === EventType.AGENT_AUDIO_DONE) {
+          startListening();
+          
+          // If this is the first message (greeting) on homepage, sleep after it plays
+          if (pathname === "/" && messages.length === 0) {
+            // Wait a bit for audio to finish playing, then sleep
+            setTimeout(() => {
+              toggleSleep();
+            }, 1000);
+          }
         }
+       
       };
 
       socket.addEventListener("open", onOpen);
@@ -320,6 +334,12 @@ export const App = ({
         }
 
         maybeRecordBehindTheScenesEvent(parsedData);
+
+        // if the parsedData is a function call, call the function
+        if (parsedData.type === "function_call") {
+          handleFunctionCall(parsedData, socket);
+          console.log('Call the function api now')
+        }
 
         /**
          * If it's a user message.

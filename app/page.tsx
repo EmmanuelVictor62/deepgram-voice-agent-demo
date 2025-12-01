@@ -82,17 +82,17 @@ export default function Home() {
               ) : null}
 
               {/* Speech Bubbles */}
-              {!has4ConversationMessages &&
+              {/* {!has4ConversationMessages &&
                 !rateLimited &&
                 status !== VoiceBotStatus.SLEEPING &&
                 status !== VoiceBotStatus.NONE && (
                   <div>
-                    {/* Desktop */}
+
                     <div className="hidden md:flex justify-center text-gray-450">Try saying:</div>
                     <div className="hidden md:grid max-w-max mx-auto grid-cols-3 gap-4 mt-6 relative">
                       <PromptSuggestions />
                     </div>
-                    {/* Mobile */}
+
                     <div className="flex md:hidden justify-center text-gray-450 mt-2">
                       Try saying:
                     </div>
@@ -100,7 +100,7 @@ export default function Home() {
                       <PromptSuggestions />
                     </div>
                   </div>
-                )}
+                )} */}
             </div>
           </div>
 

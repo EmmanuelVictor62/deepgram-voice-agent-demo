@@ -61,7 +61,7 @@ export interface LlmFunction {
   name: string;
   description: string;
   parameters: LlmParameterObject | Record<string, never>;
-  endpoint: {
+  endpoint?: {
     url: string;
     headers: Record<string, string>;
     method: string;
@@ -101,7 +101,12 @@ export type DGMessage =
   | { type: "Settings"; audio: AudioConfig; agent: AgentConfig }
   | { type: "UpdatePrompt"; prompt: string }
   | { type: "UpdateSpeak"; speak: SpeakConfig }
-  | { type: "KeepAlive" };
+  | { type: "KeepAlive" }
+  | { 
+    type: string; 
+    function_call_id: string; 
+    output: string; 
+  };
 
 export const withBasePath = (path: string): string => {
   const basePath = nextConfig.basePath || "/";
